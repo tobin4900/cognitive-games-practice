@@ -389,3 +389,10 @@ button:disabled { cursor: default; }
   article:has(.stats) > .game-title { display: none; }
 }
 .status .badge { white-space: nowrap; }
+
+.info { margin-top: 36px; }
+.info details { background: var(--surface); border: 2px solid var(--ink); border-radius: 12px; padding: 8px 14px; margin-bottom: 8px; }
+.info summary { cursor: pointer; font-weight: 800; min-height: 28px; }
+.info details p { margin: 6px 0 0; color: var(--muted); }
+.more-games { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.more-games a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 800; text-decoration: none; }

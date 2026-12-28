@@ -5,6 +5,7 @@ import { getStreak } from '../../games/common/progress.js'
 import { LEVELS } from '../../games/common/session.js'
 import { getBest } from '../../games/common/storage.js'
 import AdSlot from '../AdSlot.jsx'
+import { FAQ } from '../seo.js'
 
 const bestFor = (slug) => Math.max(...LEVELS.map((level) => getBest(slug, level.id)))
 
@@ -14,7 +15,7 @@ export default function Home() {
     <>
       <section className="hero">
         <h1>Train your brain. <br />Beat your best.</h1>
-        <p>Six quick games for game-based assessments. Free, no sign-up.</p>
+        <p>Free game-based aptitude practice with six quick games. No sign-up.</p>
         <ul className="chips">
           <li>Easy to Hard</li>
           <li>5-minute tests</li>
@@ -27,7 +28,7 @@ export default function Home() {
           const best = bestFor(game.slug)
           return (
             <li key={game.slug}>
-              <Link className="game-card" style={{ '--tone': game.tone }} to={`/games/${game.slug}`} aria-label={`Play ${game.name}`}>
+              <Link className="game-card" style={{ '--tone': game.tone }} to={`/games/${game.slug}/`} aria-label={`Play ${game.name}`}>
                 <span className="game-art"><GameIcon slug={game.slug} /></span>
                 <span className="game-info">
                   <span className="skill">{game.skill}</span>
@@ -43,6 +44,17 @@ export default function Home() {
           )
         })}
       </ul>
+      <section className="info">
+        <h2>Prepare for game-based aptitude tests</h2>
+        <p>Practise digit, grid, switch, motion, geo-sudo and inductive challenges online. Start in Practice mode to learn each game, then try the 5-minute Test mode to build speed. Many students use these puzzle types to prepare for Cognizant, Capgemini and other placement assessments.</p>
+        <h2>Common questions</h2>
+        {FAQ.map(([question, answer]) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </section>
       <AdSlot />
     </>
   )

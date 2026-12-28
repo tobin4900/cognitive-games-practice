@@ -1,20 +1,22 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { DISCLAIMER, SITE_NAME } from './config.js'
-import { titleFor } from './routes.js'
+import { metaFor } from './routes.js'
 import SideAd from './SideAd.jsx'
 
 const links = [
   { to: '/', label: 'Games' },
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/about/', label: 'About' },
+  { to: '/contact/', label: 'Contact' },
 ]
 
 export default function Layout() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    document.title = titleFor(pathname)
+    const meta = metaFor(pathname)
+    document.title = meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description)
     window.scrollTo(0, 0)
   }, [pathname])
 
@@ -40,7 +42,7 @@ export default function Layout() {
       <footer>
         <div className="container">
           <p>{DISCLAIMER}</p>
-          <p><Link to="/about">About</Link> · <Link to="/privacy">Privacy</Link> · <Link to="/contact">Contact</Link></p>
+          <p><Link to="/about/">About</Link> · <Link to="/privacy/">Privacy</Link> · <Link to="/contact/">Contact</Link></p>
         </div>
       </footer>
     </div>

@@ -9,6 +9,7 @@ import Results from '../../games/common/Results.jsx'
 import { LEVELS, summarize } from '../../games/common/session.js'
 import { getBest, saveBest } from '../../games/common/storage.js'
 import AdSlot from '../AdSlot.jsx'
+import { TIPS } from '../seo.js'
 import { adBreak } from '../adBreak.js'
 import NotFound from './NotFound.jsx'
 
@@ -79,6 +80,16 @@ function Game({ game }) {
           <HowTo />
           <h3>Scoring</h3>
           <p>{game.scoring ?? 'Each correct answer earns the points for its level. Wrong and skipped answers earn nothing.'} Best scores come from Test mode and are saved in this browser only.</p>
+          <h2>Tips</h2>
+          <ul>
+            {TIPS[game.slug].map((tip) => <li key={tip}>{tip}</li>)}
+          </ul>
+          <h2>More games</h2>
+          <ul className="more-games">
+            {catalog.filter((item) => item.slug !== game.slug).map((item) => (
+              <li key={item.slug}><Link to={`/games/${item.slug}/`}>{item.name}</Link></li>
+            ))}
+          </ul>
           <AdSlot />
         </>
       )}
