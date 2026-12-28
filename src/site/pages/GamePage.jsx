@@ -1,0 +1,97 @@
+import { useState } from 'react'
+import { useParams } from 'react-router-dom'
+import { findGame } from '../../games/registry.js'
+import Session from '../../games/common/Session.jsx'
+import Results from '../../games/common/Results.jsx'
+import { LEVELS, summarize } from '../../games/common/session.js'
+import { getBest, saveBest } from '../../games/common/storage.js'
+import AdSlot from '../AdSlot.jsx'
+import NotFound from './NotFound.jsx'
+
+const MODES = [
+  { id: 'practice', label: 'Practice', detail: 'No timer, check each answer' },
+  { id: 'test', label: 'Test', detail: '5 minutes, review at the end' },
+]
+
+function Choice({ legend, name, options, value, onChange }) {
+  return (
+    <fieldset className="choice">
+      <legend>{legend}</legend>
+      {options.map((option) => (
+        <label key={option.id}>
+          <input type="radio" name={name} checked={value === option.id} onChange={() => onChange(option.id)} />
+          <span>
+            <strong>{option.label}</strong>
+            {option.detail && <small>{option.detail}</small>}
+          </span>
+        </label>
+      ))}
+    </fieldset>
+  )
+}
+
+function Game({ game }) {
+  const [mode, setMode] = useState('practice')
+  const [levelId, setLevelId] = useState('easy')
+  const [screen, setScreen] = useState({ name: 'intro', run: 0 })
+
+  const start = () => {
+    setScreen(({ run }) => ({ name: 'playing', run: run + 1 }))
+    window.scrollTo(0, 0)
+  }
+
+  const finish = (records) => {
+    const isNewBest = mode === 'test' && saveBest(game.slug, levelId, summarize(records, levelId).score)
+    setScreen(({ run }) => ({ name: 'results', run, records, isNewBest }))
+    window.scrollTo(0, 0)
+  }
+
+  const back = () => setScreen(({ run }) => ({ name: 'intro', run }))
+
+  const levelOptions = LEVELS.map((level) => ({
+    id: level.id,
+    label: level.label,
+    detail: `${level.points} points · best ${getBest(game.slug, level.id)}`,
+  }))
+
+  const { HowTo } = game
+
+  return (
+    <article>
+      <h1>{game.name}</h1>
+      {screen.name === 'intro' && (
+        <>
+          <div className="card">
+            <Choice legend="Mode" name="mode" options={MODES} value={mode} onChange={setMode} />
+            <Choice legend="Level" name="level" options={levelOptions} value={levelId} onChange={setLevelId} />
+            <button type="button" className="button wide" onClick={start}>Start</button>
+          </div>
+          <h2>How to play</h2>
+          <HowTo />
+          <h3>Scoring</h3>
+          <p>{game.scoring ?? 'Each correct answer earns the points for its level. Wrong and skipped answers earn nothing.'} Best scores come from Test mode and are saved in this browser only.</p>
+          <AdSlot />
+        </>
+      )}
+      {screen.name === 'playing' && <Session key={screen.run} game={game} levelId={levelId} mode={mode} onFinish={finish} />}
+      {screen.name === 'results' && (
+        <Results
+          game={game}
+          levelId={levelId}
+          mode={mode}
+          records={screen.records}
+          best={getBest(game.slug, levelId)}
+          isNewBest={screen.isNewBest}
+          onRetry={start}
+          onBack={back}
+        />
+      )}
+    </article>
+  )
+}
+
+export default function GamePage() {
+  const { slug } = useParams()
+  const game = findGame(slug)
+  return game ? <Game key={slug} game={game} /> : <NotFound />
+}
