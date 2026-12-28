@@ -4,7 +4,7 @@ export const GOOGLE_VERIFICATION = ''
 export const PAGES = {
   '/': {
     title: 'Cognizant & Capgemini Game-Based Aptitude Practice, Free | MindReps',
-    description: 'Free placement test puzzle games for Cognizant and Capgemini game aptitude preparation: digit, grid, switch, motion, geo-sudo and inductive. No sign-up.',
+    description: 'Free placement test puzzle games for Cognizant and Capgemini game aptitude preparation: digit, grid, switch, motion, deductive and inductive. No sign-up.',
   },
   '/games/digit-challenge': {
     title: 'Digit Challenge Practice: Free Online Number Game | MindReps',
@@ -23,12 +23,12 @@ export const PAGES = {
     description: 'Move blocks and guide the ball into the hole in as few moves as possible. Free Motion Challenge practice with shortest solutions.',
   },
   '/games/geo-sudo': {
-    title: 'Geo-Sudo Practice: Free Deductive Reasoning Game | MindReps',
-    description: 'Pick the shape that belongs in the marked cell of a 4x4 or 5x5 grid. Free Geo-Sudo practice for deductive reasoning tests.',
+    title: 'Deductive Challenge: Free Deductive Reasoning Game | MindReps',
+    description: 'Pick the shape that belongs in the marked cell of a 4x4 or 5x5 grid. Free Deductive Challenge practice for reasoning tests.',
   },
   '/games/inductive-challenge': {
     title: 'Inductive Reasoning Challenge: Free Pattern Game | MindReps',
-    description: 'Spot the rule behind two groups of figures and sort a new one. Free inductive reasoning practice with three levels and explanations.',
+    description: 'Find the hidden rule in two shape grids, then pick the two that follow it. Free inductive reasoning practice with three levels.',
   },
   '/about': { title: 'About | MindReps', description: 'What MindReps is: free cognitive game practice that runs in your browser, independent of any company.' },
   '/privacy': { title: 'Privacy | MindReps', description: 'What MindReps stores in your browser and how advertising is handled.' },
@@ -62,9 +62,9 @@ export const TIPS = {
     'You only need the marked cell, so ignore the parts of the grid that cannot affect it.',
   ],
   'inductive-challenge': [
-    'Check one feature at a time: shading, size, number of sides, then number of dots.',
-    'A rule must hold for every figure in one group and none in the other.',
-    'On Hard, look for two features that change together.',
+    'Ignore which shape is used and look for where shapes repeat inside each grid.',
+    'Check corners, rows, columns, diagonals and the centre, one at a time.',
+    'A rule must be true of both starting grids. Test it on all four choices and exactly two should fit.',
   ],
 }
 

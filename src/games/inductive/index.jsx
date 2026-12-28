@@ -1,101 +1,106 @@
 import { useState } from 'react'
 import { useKeys } from '../common/useKeys.js'
-import Figure from './Figure.jsx'
+import Tile from './Tile.jsx'
 import { check, explain, generate } from './logic.js'
 
-function Groups({ puzzle }) {
+const Examples = ({ grids }) => (
+  <div className="induct-examples">
+    <p className="prompt">These two grids follow a rule.</p>
+    <div className="induct-pair">
+      {grids.map((grid, i) => <Tile key={i} grid={grid} />)}
+    </div>
+  </div>
+)
+
+function Choices({ puzzle, picked, disabled, onPick }) {
+  const mark = (index) => {
+    if (disabled && puzzle.solution.includes(index)) return ' right'
+    if (!picked.includes(index)) return ''
+    return disabled ? ' wrong' : ' picked'
+  }
+
   return (
-    <div className="groups">
-      {['A', 'B'].map((name) => (
-        <div className="group" key={name}>
-          <h3>Group {name}</h3>
-          <div className="group-figures">
-            {puzzle[`group${name}`].map((figure, i) => <Figure key={i} figure={figure} />)}
-          </div>
-        </div>
-      ))}
+    <div className="induct-choices">
+      <p className="prompt">Which two follow the same rule?</p>
+      <div className="induct-options">
+        {puzzle.options.map((grid, index) => (
+          <button type="button" key={index} className={`induct-option${mark(index)}`} aria-label={`Grid ${index + 1}`} aria-pressed={picked.includes(index)} disabled={disabled} onClick={() => onPick(index)}>
+            <Tile grid={grid} />
+          </button>
+        ))}
+      </div>
     </div>
   )
 }
 
 function Board({ puzzle, disabled, onSubmit }) {
-  const [picked, setPicked] = useState(null)
+  const [picked, setPicked] = useState([])
 
-  const choose = (name) => {
-    setPicked(name)
-    onSubmit(name)
+  const pick = (index) => {
+    if (picked.includes(index)) return setPicked(picked.filter((item) => item !== index))
+    if (picked.length === 2) return undefined
+    const next = [...picked, index]
+    setPicked(next)
+    if (next.length === 2) onSubmit(next)
+    return undefined
   }
 
   useKeys(!disabled, (event) => {
-    const name = event.key.toUpperCase()
-    if (name !== 'A' && name !== 'B') return false
-    choose(name)
+    if (!['1', '2', '3', '4'].includes(event.key)) return false
+    pick(Number(event.key) - 1)
     return true
   })
 
-  const mark = (name) => {
-    if (!disabled) return ''
-    if (name === puzzle.solution) return ' right'
-    return name === picked ? ' wrong' : ''
-  }
-
   return (
-    <div className="board">
-      <Groups puzzle={puzzle} />
-      <p className="prompt">Where does this figure belong?</p>
-      <div className="candidate"><Figure figure={puzzle.figure} /></div>
-      <div className="options">
-        {['A', 'B'].map((name) => (
-          <button type="button" key={name} className={`option code${mark(name)}`} disabled={disabled} onClick={() => choose(name)}>
-            Group {name}
-          </button>
-        ))}
-      </div>
+    <div className="board induct">
+      <Examples grids={puzzle.examples} />
+      <Choices puzzle={puzzle} picked={picked} disabled={disabled} onPick={pick} />
       {!disabled && <div className="actions"><button type="button" className="button ghost" data-action onClick={() => onSubmit(null)}>Skip</button></div>}
     </div>
   )
 }
 
 function Review({ puzzle, answer }) {
-  const rules = explain(puzzle)
   return (
-    <div className="review-body">
-      <Groups puzzle={puzzle} />
-      <div className="candidate"><Figure figure={puzzle.figure} /></div>
-      <p className="review-label">{answer === null ? 'Skipped.' : `You chose group ${answer}.`} It belongs in group {puzzle.solution}.</p>
-      <ul className="plain">
-        <li>Group A: {rules.A}</li>
-        <li>Group B: {rules.B}</li>
-      </ul>
+    <div className="review-body induct">
+      <Examples grids={puzzle.examples} />
+      <Choices puzzle={puzzle} picked={answer ?? []} disabled />
+      <p className="review-label">
+        {answer === null ? 'Skipped. ' : `You chose grids ${answer.map((i) => i + 1).sort().join(' and ')}. `}
+        Grids {puzzle.solution.map((i) => i + 1).join(' and ')} are correct: {explain(puzzle)}.
+      </p>
     </div>
   )
 }
 
-const figure = (sides, dots, shaded) => ({ sides, dots, shaded, big: true })
 const example = {
-  groupA: [figure(3, 2, true), figure(5, 1, true), figure(4, 5, true)],
-  groupB: [figure(3, 4, false), figure(6, 1, false), figure(4, 2, false)],
+  examples: [[0, 1, 0, 2, 3, 1, 0, 2, 0], [2, 3, 2, 1, 0, 0, 2, 1, 2]],
+  options: [[1, 0, 1, 3, 2, 0, 1, 2, 1], [1, 0, 2, 3, 2, 0, 1, 2, 3], [3, 3, 0, 1, 2, 1, 2, 0, 1], [3, 2, 3, 0, 1, 2, 3, 0, 3]],
+  ruleId: 'corners',
+  solution: [0, 3],
 }
 
 function HowTo() {
   return (
     <>
       <ul>
-        <li>The figures in Group A follow one rule. The figures in Group B follow a different one.</li>
-        <li>Work out the rules, then put the new figure in the correct group.</li>
-        <li>Figures differ in number of sides, number of dots, shading and size.</li>
-        <li>Tapping a group answers straight away. On a keyboard, press A or B.</li>
+        <li>The two grids on the left (or top) share a hidden rule.</li>
+        <li>Pick the two grids, out of four, that follow the same rule.</li>
+        <li>The rule is about where shapes sit or how many there are, not which shape it is.</li>
+        <li>Your answer is sent when you pick the second grid. Tap a picked grid again to undo it first.</li>
+        <li>On a keyboard: 1, 2, 3 or 4 picks a grid.</li>
       </ul>
       <h3>Example</h3>
-      <div className="example">
-        <Groups puzzle={example} />
-        <p>Every figure in Group A is shaded and none in Group B is, so a new shaded figure belongs in Group A.</p>
+      <div className="example induct">
+        <Examples grids={example.examples} />
+        <Choices puzzle={example} picked={[]} disabled />
+        <p>In both starting grids all four corners match. Only grids 1 and 4, marked in green, do the same.</p>
       </div>
       <h3>Levels</h3>
       <ul>
-        <li>Easy: a single feature, such as shading</li>
-        <li>Medium: counting and comparing sides and dots</li>
-        <li>Hard: two features combined</li>
+        <li>Easy: one row, column, diagonal or the corners</li>
+        <li>Medium: matching rows, opposite cells and the centre</li>
+        <li>Hard: rules that involve the whole grid</li>
       </ul>
     </>
   )

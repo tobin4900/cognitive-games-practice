@@ -1,69 +1,86 @@
 import { randomInt, shuffle } from '../common/rng.js'
 
-export const FIGURES = [3, 4, 5, 6].flatMap((sides) =>
-  [1, 2, 3, 4, 5, 6].flatMap((dots) =>
-    [false, true].flatMap((shaded) => [false, true].map((big) => ({ sides, dots, shaded, big }))),
-  ),
-)
+export const SYMBOLS = ['circle', 'triangle', 'square', 'cross']
 
-const rule = (id, level, test, yes, no) => ({ id, level, test, yes, no })
+const same = (grid, cells) => cells.every((cell) => grid[cell] === grid[cells[0]])
+const all = (grid, groups) => groups.every((cells) => same(grid, cells))
+const kinds = (values) => new Set(values).size
+const ROWS = [[0, 1, 2], [3, 4, 5], [6, 7, 8]]
+const NEIGHBOURS = [[0, 1], [1, 2], [3, 4], [4, 5], [6, 7], [7, 8], [0, 3], [3, 6], [1, 4], [4, 7], [2, 5], [5, 8]]
+
+const rule = (id, level, test, text, look) => ({ id, level, test, text, look })
 
 export const RULES = [
-  rule('shaded', 'easy', (f) => f.shaded, 'the shape is shaded', 'the shape is not shaded'),
-  rule('big', 'easy', (f) => f.big, 'the shape is large', 'the shape is small'),
-  rule('evenDots', 'easy', (f) => f.dots % 2 === 0, 'an even number of dots', 'an odd number of dots'),
-  rule('fewDots', 'easy', (f) => f.dots <= 3, 'three dots or fewer', 'four dots or more'),
-  rule('fewSides', 'easy', (f) => f.sides <= 4, 'four sides or fewer', 'five sides or more'),
-  rule('evenSides', 'medium', (f) => f.sides % 2 === 0, 'an even number of sides', 'an odd number of sides'),
-  rule('moreDots', 'medium', (f) => f.dots > f.sides, 'more dots than sides', 'no more dots than sides'),
-  rule('fewerDots', 'medium', (f) => f.dots < f.sides, 'fewer dots than sides', 'at least as many dots as sides'),
-  rule('evenSum', 'medium', (f) => (f.sides + f.dots) % 2 === 0, 'sides plus dots is even', 'sides plus dots is odd'),
-  rule('shadedBig', 'hard', (f) => f.shaded === f.big, 'large and shaded, or small and unshaded', 'large and unshaded, or small and shaded'),
-  rule('shadedDots', 'hard', (f) => f.shaded === (f.dots % 2 === 0), 'shaded with even dots, or unshaded with odd dots', 'shaded with odd dots, or unshaded with even dots'),
-  rule('bigSides', 'hard', (f) => f.big === (f.sides % 2 === 0), 'large with even sides, or small with odd sides', 'large with odd sides, or small with even sides'),
+  rule('corners', 'easy', (g) => same(g, [0, 2, 6, 8]), 'all four corners hold the same shape', 'the corners'),
+  rule('topRow', 'easy', (g) => same(g, [0, 1, 2]), 'the top row is one shape', 'the top row'),
+  rule('middleRow', 'easy', (g) => same(g, [3, 4, 5]), 'the middle row is one shape', 'the middle row'),
+  rule('middleColumn', 'easy', (g) => same(g, [1, 4, 7]), 'the middle column is one shape', 'the middle column'),
+  rule('diagonal', 'easy', (g) => same(g, [0, 4, 8]), 'the diagonal from top left to bottom right is one shape', 'the diagonals'),
+  rule('mirrorSides', 'easy', (g) => all(g, [[0, 2], [3, 5], [6, 8]]), 'the left column matches the right column', 'the left and right columns'),
+  rule('topBottom', 'medium', (g) => all(g, [[0, 6], [1, 7], [2, 8]]), 'the top row matches the bottom row', 'the top and bottom rows'),
+  rule('edges', 'medium', (g) => same(g, [1, 3, 5, 7]), 'the four middle edge cells hold the same shape', 'the middle cell of each side'),
+  rule('saltire', 'medium', (g) => same(g, [0, 2, 4, 6, 8]), 'both diagonals are one shape', 'the diagonals'),
+  rule('opposite', 'medium', (g) => all(g, [[0, 8], [2, 6]]), 'opposite corners match', 'opposite corners'),
+  rule('loneCentre', 'medium', (g) => g.filter((value) => value === g[4]).length === 1, 'the centre shape appears nowhere else', 'the centre'),
+  rule('halfTurn', 'hard', (g) => all(g, [[0, 8], [1, 7], [2, 6], [3, 5]]), 'the grid looks the same after a half turn', 'cells facing each other across the centre'),
+  rule('mirrorDiagonal', 'hard', (g) => all(g, [[1, 3], [2, 6], [5, 7]]), 'the two sides of the main diagonal mirror each other', 'the two sides of a diagonal'),
+  rule('pairRows', 'hard', (g) => ROWS.every((row) => kinds(row.map((cell) => g[cell])) === 2), 'every row has exactly two matching shapes', 'how many shapes each row has'),
+  rule('noTouching', 'hard', (g) => NEIGHBOURS.every(([a, b]) => g[a] !== g[b]), 'no two neighbouring cells match', 'neighbouring cells'),
+  rule('twoKinds', 'hard', (g) => kinds(g) === 2, 'only two different shapes are used', 'how many different shapes there are'),
 ]
 
-export const EXAMPLES = { easy: 4, medium: 5, hard: 6 }
+const randomGrid = (rng, symbols = SYMBOLS.length) => Array.from({ length: 9 }, () => randomInt(rng, 0, symbols - 1))
 
-const key = (f) => `${f.sides}${f.dots}${+f.shaded}${+f.big}`
-
-export function fittingRules(groupA, groupB) {
-  return RULES.flatMap((item) => {
-    if (groupA.every(item.test) && !groupB.some(item.test)) return [{ rule: item, a: true }]
-    if (groupB.every(item.test) && !groupA.some(item.test)) return [{ rule: item, a: false }]
-    return []
-  })
+function follower(rng, chosen) {
+  const symbols = chosen.id === 'twoKinds' ? 2 : SYMBOLS.length
+  for (;;) {
+    const order = shuffle(rng, SYMBOLS.map((_, i) => i))
+    const grid = randomGrid(rng, symbols).map((value) => order[value])
+    if (chosen.test(grid)) return grid
+  }
 }
 
-export function solve({ groupA, groupB, figure }) {
-  const fits = fittingRules(groupA, groupB)
-  if (fits.length !== 1) return null
-  const [{ rule: found, a }] = fits
-  return found.test(figure) === a ? 'A' : 'B'
+function breaker(rng, chosen) {
+  for (;;) {
+    const grid = follower(rng, chosen)
+    const cell = randomInt(rng, 0, 8)
+    grid[cell] = (grid[cell] + randomInt(rng, 1, SYMBOLS.length - 1)) % SYMBOLS.length
+    if (!chosen.test(grid)) return grid
+  }
+}
+
+export function answers({ examples, options }) {
+  const pairs = new Map()
+  for (const item of RULES) {
+    if (!examples.every(item.test)) continue
+    const picks = options.flatMap((grid, index) => (item.test(grid) ? [index] : []))
+    if (picks.length === 2) pairs.set(picks.join(), picks)
+  }
+  return [...pairs.values()]
+}
+
+export function solve(puzzle) {
+  const found = answers(puzzle)
+  return found.length === 1 ? found[0] : null
 }
 
 export function check(puzzle, answer) {
-  return answer !== null && solve(puzzle) === answer
+  const solution = solve(puzzle)
+  return Array.isArray(answer) && solution !== null && [...answer].sort().join() === solution.join()
 }
 
-export function explain({ ruleId, aMatches }) {
-  const found = RULES.find((item) => item.id === ruleId)
-  return { A: aMatches ? found.yes : found.no, B: aMatches ? found.no : found.yes }
+export function explain({ ruleId }) {
+  return RULES.find((item) => item.id === ruleId).text
 }
 
 export function generate(level, rng = Math.random) {
   const pool = RULES.filter((item) => item.level === level)
-  const count = EXAMPLES[level]
+  const chosen = pool[randomInt(rng, 0, pool.length - 1)]
   for (;;) {
-    const chosen = pool[randomInt(rng, 0, pool.length - 1)]
-    const aMatches = rng() < 0.5
-    const deck = shuffle(rng, FIGURES)
-    const groupA = deck.filter((f) => chosen.test(f) === aMatches).slice(0, count)
-    const groupB = deck.filter((f) => chosen.test(f) !== aMatches).slice(0, count)
-    if (fittingRules(groupA, groupB).length !== 1) continue
-    const used = new Set([...groupA, ...groupB].map(key))
-    const solution = rng() < 0.5 ? 'A' : 'B'
-    const figure = deck.find((f) => !used.has(key(f)) && chosen.test(f) === (solution === 'A' ? aMatches : !aMatches))
-    return { groupA, groupB, figure, ruleId: chosen.id, aMatches, solution }
+    const examples = [follower(rng, chosen), follower(rng, chosen)]
+    const options = shuffle(rng, [follower(rng, chosen), follower(rng, chosen), breaker(rng, chosen), breaker(rng, chosen)])
+    if (new Set([...examples, ...options].map(String)).size !== 6) continue
+    const solution = solve({ examples, options })
+    if (solution && solution.every((index) => chosen.test(options[index]))) return { examples, options, ruleId: chosen.id, solution }
   }
 }

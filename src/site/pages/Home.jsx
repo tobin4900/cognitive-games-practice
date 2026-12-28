@@ -57,7 +57,7 @@ export default function Home() {
       </ul>
       <section className="info">
         <h2>Placement test puzzle games for Cognizant and Capgemini preparation</h2>
-        <p>Practise digit, grid, switch, motion, geo-sudo and inductive challenges online. Start in Practice mode to learn each game, then try the 5-minute Test mode to build speed. Many students use these puzzle types to prepare for Cognizant, Capgemini and other placement assessments.</p>
+        <p>Practise digit, grid, switch, motion, deductive and inductive challenges online. Start in Practice mode to learn each game, then try the 5-minute Test mode to build speed. Many students use these puzzle types to prepare for Cognizant, Capgemini and other placement assessments.</p>
         <h2>Common questions</h2>
         {FAQ.map(([question, answer]) => (
           <details key={question}>
