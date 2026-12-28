@@ -21,7 +21,7 @@ export default function Privacy() {
         <p>This site currently sets no cookies and runs no advertising scripts. The boxes marked “Advertisement” are empty placeholders. This page will be updated before any advertising is added.</p>
       )}
       <h2>Visitor count</h2>
-      <p>To show how many people have visited, the site asks <a href="https://abacus.jasoncameron.dev">Abacus</a>, a free counting service, to add one the first time a browser opens the home page, and to read the total after that. Your browser remembers that it was counted. No name, score or answer is sent, though the service can see your IP address, as with any web request.</p>
+      <p>To show how many people have visited and how many are here now, the site asks <a href="https://abacus.jasoncameron.dev">Abacus</a>, a free counting service, to add one the first time a browser opens the site, and once in each five-minute window while the site is open. After that it only reads the totals. Your browser remembers what it has already added. No name, score or answer is sent, though the service can see your IP address, as with any web request.</p>
       <h2>Hosting</h2>
       <p>The company that hosts these files may keep standard server logs, such as IP address and browser type.</p>
       <AdSlot />

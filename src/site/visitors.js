@@ -1,20 +1,37 @@
 const API = 'https://abacus.jasoncameron.dev'
-const COUNTER = 'mindreps-games/visitors'
-const FLAG = 'mindreps:counted'
-export const SHOW_ABOVE = 5
+const SPACE = 'mindreps-games'
+const COUNTED = 'mindreps:counted'
+const CHECKED_IN = 'mindreps:window'
+export const SHOW_FROM = 5
+export const WINDOW_MS = 5 * 60 * 1000
 
-export async function countVisitor({ fetch, storage }) {
+async function read(fetch, action, key) {
   try {
-    const counted = storage.getItem(FLAG) === '1'
-    const response = await fetch(`${API}/${counted ? 'get' : 'hit'}/${COUNTER}`)
+    const response = await fetch(`${API}/${action}/${SPACE}/${key}`)
     if (!response.ok) return null
     const { value } = await response.json()
-    if (!Number.isInteger(value)) return null
-    storage.setItem(FLAG, '1')
-    return value
+    return Number.isInteger(value) ? value : null
   } catch {
     return null
   }
 }
 
-export const visibleCount = (value) => (value > SHOW_ABOVE ? value : null)
+async function addOnce({ fetch, storage }, key, flag, stamp) {
+  const done = storage.getItem(flag) === stamp
+  const value = await read(fetch, done ? 'get' : 'hit', key)
+  if (value !== null) storage.setItem(flag, stamp)
+  return value
+}
+
+export const countVisitor = (tools) => addOnce(tools, 'visitors', COUNTED, '1')
+
+export async function countHere(tools, now) {
+  const window = Math.floor(now / WINDOW_MS)
+  const [current, previous] = await Promise.all([
+    addOnce(tools, `here-${window}`, CHECKED_IN, String(window)),
+    read(tools.fetch, 'get', `here-${window - 1}`),
+  ])
+  return current === null && previous === null ? null : Math.max(current ?? 0, previous ?? 0)
+}
+
+export const visibleCount = (value) => (value >= SHOW_FROM ? value : null)

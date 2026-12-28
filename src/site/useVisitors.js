@@ -1,19 +1,43 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { SITE_URL } from './seo.js'
-import { countVisitor, visibleCount } from './visitors.js'
+import { countHere, countVisitor, visibleCount } from './visitors.js'
 
-let request
+const EMPTY = { total: null, here: null }
+const listeners = new Set()
+let counts = EMPTY
+let busy = false
 
-export default function useVisitors() {
-  const [count, setCount] = useState(null)
+async function refresh() {
+  if (busy || document.visibilityState !== 'visible') return
+  busy = true
+  const tools = { fetch: window.fetch.bind(window), storage: window.localStorage }
+  try {
+    const [total, here] = await Promise.all([countVisitor(tools), countHere(tools, Date.now())])
+    counts = { total: visibleCount(total), here: visibleCount(here) }
+    listeners.forEach((listener) => listener())
+  } finally {
+    busy = false
+  }
+}
+
+const subscribe = (listener) => {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+export function useCheckIn() {
   useEffect(() => {
     if (navigator.webdriver || window.location.hostname !== new URL(SITE_URL).hostname) return undefined
-    let active = true
-    request ??= countVisitor({ fetch: window.fetch.bind(window), storage: window.localStorage })
-    request.then((value) => active && setCount(visibleCount(value)))
+    refresh()
+    const timer = setInterval(refresh, 60000)
+    document.addEventListener('visibilitychange', refresh)
     return () => {
-      active = false
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', refresh)
     }
   }, [])
-  return count
+}
+
+export default function useVisitors() {
+  return useSyncExternalStore(subscribe, () => counts, () => EMPTY)
 }

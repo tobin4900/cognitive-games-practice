@@ -14,7 +14,7 @@ const bestFor = (slug) => Math.max(...LEVELS.map((level) => getBest(slug, level.
 
 export default function Home() {
   const streak = getStreak()
-  const visitors = useVisitors()
+  const { total, here } = useVisitors()
   const installable = useSyncExternalStore(onInstallChange, canInstall, () => false)
   return (
     <>
@@ -29,7 +29,8 @@ export default function Home() {
           )}
           <li>5-minute tests</li>
           <li className={streak ? 'hot' : ''}>{streak ? `${streak}-day streak` : 'Play today to start a streak'}</li>
-          {visitors && <li>{visitors.toLocaleString('en-IN')} visitors</li>}
+          {total && <li>{total.toLocaleString('en-IN')} visitors</li>}
+          {here && <li>{here.toLocaleString('en-IN')} here now</li>}
         </ul>
       </section>
       <h2 className="section-title">Pick a game</h2>

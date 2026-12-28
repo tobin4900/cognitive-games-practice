@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { DISCLAIMER, SITE_NAME } from './config.js'
 import { metaFor } from './routes.js'
 import SideAd from './SideAd.jsx'
+import { useCheckIn } from './useVisitors.js'
 
 const links = [
   { to: '/', label: 'Games' },
@@ -12,6 +13,7 @@ const links = [
 
 export default function Layout() {
   const { pathname } = useLocation()
+  useCheckIn()
 
   useEffect(() => {
     const meta = metaFor(pathname)
