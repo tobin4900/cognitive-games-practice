@@ -396,3 +396,6 @@ button:disabled { cursor: default; }
 .info details p { margin: 6px 0 0; color: var(--muted); }
 .more-games { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .more-games a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 800; text-decoration: none; }
+
+.chips li.install { border: 0; padding: 0; background: none; }
+.chips .install button { border: 2px solid var(--ink); border-radius: 999px; background: var(--gold); padding: 2px 14px; min-height: 28px; font-size: inherit; }

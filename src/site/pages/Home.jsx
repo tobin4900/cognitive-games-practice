@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { catalog } from '../../games/catalog.js'
 import GameIcon from '../../games/common/GameIcon.jsx'
@@ -6,18 +7,24 @@ import { LEVELS } from '../../games/common/session.js'
 import { getBest } from '../../games/common/storage.js'
 import AdSlot from '../AdSlot.jsx'
 import { FAQ } from '../seo.js'
+import { canInstall, install, onInstallChange } from '../install.js'
 
 const bestFor = (slug) => Math.max(...LEVELS.map((level) => getBest(slug, level.id)))
 
 export default function Home() {
   const streak = getStreak()
+  const installable = useSyncExternalStore(onInstallChange, canInstall, () => false)
   return (
     <>
       <section className="hero">
         <h1>Train your brain. <br />Beat your best.</h1>
         <p>Free game-based aptitude practice with six quick games. No sign-up.</p>
         <ul className="chips">
-          <li>Easy to Hard</li>
+          {installable ? (
+            <li className="install"><button type="button" onClick={install}>Install app</button></li>
+          ) : (
+            <li>Easy to Hard</li>
+          )}
           <li>5-minute tests</li>
           <li className={streak ? 'hot' : ''}>{streak ? `${streak}-day streak` : 'Play today to start a streak'}</li>
         </ul>
