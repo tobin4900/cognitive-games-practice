@@ -1,7 +1,7 @@
 import Shape from '../common/Shape.jsx'
 
 const Row = ({ items, label }) => (
-  <div className="symbol-row" aria-label={label}>
+  <div className="symbol-row" data-count={items.length} aria-label={label}>
     {items.map((name) => <Shape key={name} name={name} />)}
   </div>
 )

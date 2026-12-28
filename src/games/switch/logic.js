@@ -1,11 +1,17 @@
 import { randomInt, shuffle } from '../common/rng.js'
 
-export const SYMBOLS = ['circle', 'triangle', 'square', 'cross']
+export const SYMBOLS = ['circle', 'triangle', 'square', 'cross', 'star', 'diamond']
+export const SIZES = { easy: 4, medium: 5, hard: 6 }
 
 const permute = (items) =>
   items.length <= 1 ? [items] : items.flatMap((item, i) => permute(items.filter((_, j) => j !== i)).map((rest) => [item, ...rest]))
 
-export const CODES = permute([1, 2, 3, 4]).map((digits) => digits.join('')).filter((code) => code !== '1234')
+const codesFor = (size) =>
+  permute(Array.from({ length: size }, (_, i) => i + 1))
+    .slice(1)
+    .map((digits) => digits.join(''))
+
+export const CODES = Object.fromEntries(Object.entries(SIZES).map(([level, size]) => [level, codesFor(size)]))
 
 export const applyCode = (symbols, code) => [...code].map((digit) => symbols[Number(digit) - 1])
 
@@ -26,16 +32,17 @@ export function check(puzzle, answer) {
 
 export function generate(level, rng = Math.random) {
   const pick = (items) => items[randomInt(rng, 0, items.length - 1)]
-  const code = pick(CODES)
-  const input = shuffle(rng, SYMBOLS)
+  const codes = CODES[level]
+  const code = pick(codes)
+  const input = shuffle(rng, SYMBOLS.slice(0, SIZES[level]))
   let switches = [null]
   if (level === 'hard') {
-    const other = pick(CODES)
+    const other = pick(codes)
     switches = rng() < 0.5 ? [other, null] : [null, other]
   }
   const output = runChain(input, switches.map((item) => item ?? code))
   const near = level !== 'easy'
-  const pool = CODES.filter((item) => item !== code && (near ? distance(item, code) <= 3 : distance(item, code) >= 3))
+  const pool = codes.filter((item) => item !== code && (near ? distance(item, code) <= 3 : distance(item, code) >= 3))
   const options = shuffle(rng, [code, ...shuffle(rng, pool).slice(0, 2)])
   const puzzle = { input, output, switches, options }
   if (solve(puzzle).length !== 1) return generate(level, rng)

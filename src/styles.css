@@ -507,3 +507,8 @@ button:disabled { cursor: default; }
   .play .option { min-width: 68px; }
   .play .options { gap: 8px; }
 }
+
+.symbol-row { max-width: 100%; }
+.symbol-row .shape { min-width: 0; flex: 0 1 auto; }
+.play .symbol-row:is([data-count='5'], [data-count='6']) { gap: clamp(5px, 1.6vw, 10px); padding-left: 8px; padding-right: 8px; }
+.shape-diamond { fill: #ff8fc7; }

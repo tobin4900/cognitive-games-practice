@@ -56,7 +56,7 @@ function HowTo() {
   return (
     <>
       <ul>
-        <li>Four symbols go into a switch and come out in a new order.</li>
+        <li>A row of 4, 5 or 6 symbols goes into a switch and comes out in a new order.</li>
         <li>Each digit of the code says which input position fills that output position.</li>
         <li>Pick the code that turns the top row into the bottom row. Tapping a code answers straight away.</li>
         <li>On Hard there are two switches. One code is shown; find the other. The output of the first switch is the input of the second.</li>
@@ -69,9 +69,9 @@ function HowTo() {
       </div>
       <h3>Levels</h3>
       <ul>
-        <li>Easy: one switch, options that differ a lot</li>
-        <li>Medium: one switch, similar options</li>
-        <li>Hard: two switches in a chain</li>
+        <li>Easy: 4 shapes, one switch, options that differ a lot</li>
+        <li>Medium: 5 shapes, one switch, similar options</li>
+        <li>Hard: 6 shapes, two switches in a chain</li>
       </ul>
     </>
   )
