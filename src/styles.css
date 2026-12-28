@@ -399,3 +399,67 @@ button:disabled { cursor: default; }
 
 .chips li.install { border: 0; padding: 0; background: none; }
 .chips .install button { border: 2px solid var(--ink); border-radius: 999px; background: var(--gold); padding: 2px 14px; min-height: 28px; font-size: inherit; }
+
+@media (orientation: portrait) and (max-width: 600px) and (min-height: 701px) {
+  .shell:has(.play) main { display: flex; flex-direction: column; }
+  .play { flex: 1; display: flex; flex-direction: column; min-height: calc(100dvh - 24px); }
+  .play .board { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; min-height: 0; padding-bottom: 4px; }
+  .play .status .badge { font-size: 0.9rem; padding: 4px 11px; }
+  .play .prompt { font-size: 1.2rem; margin: 0; }
+  .play .actions { margin: 0; flex-wrap: nowrap; }
+  .play .actions .button { flex: 1; min-height: 54px; font-size: 1.2rem; }
+
+  .play .equation { margin: 0; row-gap: 12px; }
+  .play .blank { width: 52px; height: 68px; font-size: 2.1rem; }
+  .play .operator { width: 24px; font-size: 1.8rem; }
+  .play .target { font-size: 2.4rem; }
+  .play .keypad { width: 100%; max-width: 360px; margin: 0 auto; gap: 12px; }
+  .play .keypad button { height: clamp(56px, 9dvh, 82px); font-size: 1.9rem; }
+
+  .play .sudo { width: 100%; max-width: min(100%, calc(100dvh - 400px)); gap: 7px; }
+  .play .sudo .shape { width: 66%; height: 66%; }
+  .play .dots { width: 100%; max-width: min(100%, calc(100dvh - 340px)); gap: 7px; margin: 0 auto; }
+  .play .dot { font-size: 1.3rem; }
+  .play .figure { width: 100%; max-width: calc(var(--cols) * 56px); margin: 0 auto; }
+  .play .motion { width: 100%; max-width: min(100%, calc((100dvh - 400px) * var(--cols) / var(--rows))); margin: 0 auto; }
+  .play .arrows { grid-template-columns: repeat(3, 76px); margin: 0; }
+  .play .arrows button { height: 56px; font-size: 1.7rem; }
+
+  .play .options { flex-wrap: nowrap; gap: 10px; }
+  .play .option { flex: 1; min-width: 0; min-height: 72px; }
+  .play .option .shape { width: 44px; height: 44px; }
+  .play .option.code { font-size: 1.6rem; padding: 8px 4px; }
+
+  .play .machine { gap: 10px; }
+  .play .machine-step { gap: 10px; }
+  .play .symbol-row { gap: 16px; padding: 12px 20px; border-radius: 18px; }
+  .play .symbol-row .shape { width: clamp(42px, 6dvh, 56px); height: clamp(42px, 6dvh, 56px); }
+  .play .switch-code { font-size: 1.7rem; padding: 6px 30px; }
+
+  .play .groups { gap: 10px; }
+  .play .group { padding: 8px 4px; }
+  .play .group h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  .play .group .figure-card { width: clamp(60px, 9dvh, 84px); height: clamp(60px, 9dvh, 84px); }
+  .play .candidate { margin: 0; }
+  .play .candidate .figure-card { width: clamp(92px, 13dvh, 124px); height: clamp(92px, 13dvh, 124px); }
+
+  .hero { padding-top: 6px; }
+  .hero h1 { font-size: 2rem; }
+  .games { gap: 14px; }
+  .game-card .game-art { height: clamp(66px, 10dvh, 96px); }
+  .game-card .game-icon { width: 66px; height: 66px; }
+  .game-info { padding: 10px 8px 12px; }
+  .game-info strong { font-size: 1.1rem; }
+  .game-foot { font-size: 0.8rem; }
+}
+
+.finish:disabled { opacity: 0.4; }
+.finish.hint { background: var(--gold); }
+.hint-text { margin: -4px auto 8px; padding: 4px 12px; border: 2px dashed var(--ink); border-radius: 10px; background: var(--surface); text-align: center; font-weight: 800; font-size: 0.9rem; line-height: 1.3; }
+.hint-text small { font-weight: 400; color: var(--muted); }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .hint-text { margin-bottom: 4px; padding: 1px 10px; font-size: 0.8rem; }
+  .play:has(.hint-text) .sudo, .play:has(.hint-text) .dots { max-width: min(calc(var(--cols) * 64px), calc(100dvh - 120px)); }
+  .play:has(.hint-text) .motion { max-width: min(calc(var(--cols) * 68px), calc((100dvh - 112px) * var(--cols) / var(--rows))); }
+}

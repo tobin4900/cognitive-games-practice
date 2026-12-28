@@ -79,7 +79,7 @@ function Game({ game }) {
           <h2>How to play</h2>
           <HowTo />
           <h3>Scoring</h3>
-          <p>{game.scoring ?? 'Each correct answer earns the points for its level. Wrong and skipped answers earn nothing.'} Best scores come from Test mode and are saved in this browser only.</p>
+          <p>{game.scoring ?? 'Each correct answer earns the points for its level. Wrong and skipped answers earn nothing.'} Practice mode has a Hint button; a hinted answer earns half. Best scores come from Test mode and are saved in this browser only.</p>
           <h2>Tips</h2>
           <ul>
             {TIPS[game.slug].map((tip) => <li key={tip}>{tip}</li>)}
