@@ -2,9 +2,10 @@ import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { DISCLAIMER, SITE_NAME } from './config.js'
 import { titleFor } from './routes.js'
+import SideAd from './SideAd.jsx'
 
 const links = [
-  { to: '/', label: 'Home' },
+  { to: '/', label: 'Games' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -20,7 +21,7 @@ export default function Layout() {
   return (
     <div className="shell">
       <header>
-        <div className="container bar">
+        <div className="bar">
           <Link className="brand" to="/">
             <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="28" height="28" />
             {SITE_NAME}
@@ -35,6 +36,7 @@ export default function Layout() {
       <main className="container">
         <Outlet />
       </main>
+      <SideAd />
       <footer>
         <div className="container">
           <p>{DISCLAIMER}</p>

@@ -1,3 +1,5 @@
+import { starsFor } from './progress.js'
+import Stars from './Stars.jsx'
 import { summarize } from './session.js'
 import AdSlot from '../../site/AdSlot.jsx'
 
@@ -8,7 +10,8 @@ export default function Results({ game, levelId, mode, records, best, isNewBest,
   const { Review } = game
   return (
     <section>
-      <h2>Results</h2>
+      <h2 className="section-title">Results</h2>
+      <Stars count={starsFor(stats)} />
       {isNewBest && <p className="new-best">New best score!</p>}
       <dl className="stats">
         <div><dt>Score</dt><dd>{stats.score}</dd></div>

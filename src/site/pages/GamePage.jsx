@@ -1,11 +1,15 @@
 import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { findGame } from '../../games/registry.js'
+import { catalog } from '../../games/catalog.js'
+import GameIcon from '../../games/common/GameIcon.jsx'
+import { recordDay } from '../../games/common/progress.js'
 import Session from '../../games/common/Session.jsx'
 import Results from '../../games/common/Results.jsx'
 import { LEVELS, summarize } from '../../games/common/session.js'
 import { getBest, saveBest } from '../../games/common/storage.js'
 import AdSlot from '../AdSlot.jsx'
+import { adBreak } from '../adBreak.js'
 import NotFound from './NotFound.jsx'
 
 const MODES = [
@@ -41,6 +45,7 @@ function Game({ game }) {
   }
 
   const finish = (records) => {
+    if (records.length) recordDay()
     const isNewBest = mode === 'test' && saveBest(game.slug, levelId, summarize(records, levelId).score)
     setScreen(({ run }) => ({ name: 'results', run, records, isNewBest }))
     window.scrollTo(0, 0)
@@ -57,8 +62,12 @@ function Game({ game }) {
   const { HowTo } = game
 
   return (
-    <article>
-      <h1>{game.name}</h1>
+    <article style={{ '--tone': catalog.find((item) => item.slug === game.slug).tone }}>
+      {screen.name !== 'playing' && <Link className="back" to="/">← All games</Link>}
+      <div className="game-title">
+        <span className="game-art"><GameIcon slug={game.slug} /></span>
+        <h1>{game.name}</h1>
+      </div>
       {screen.name === 'intro' && (
         <>
           <div className="card">
@@ -82,8 +91,8 @@ function Game({ game }) {
           records={screen.records}
           best={getBest(game.slug, levelId)}
           isNewBest={screen.isNewBest}
-          onRetry={start}
-          onBack={back}
+          onRetry={() => adBreak('next', start)}
+          onBack={() => adBreak('browse', back)}
         />
       )}
     </article>

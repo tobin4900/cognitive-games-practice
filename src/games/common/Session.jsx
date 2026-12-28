@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { LEVELS, TEST_DURATION_MS, formatClock } from './session.js'
+import { runLength } from './progress.js'
+import { LEVELS, TEST_DURATION_MS, formatClock, summarize } from './session.js'
 
 export default function Session({ game, levelId, mode, onFinish }) {
   const timed = mode === 'test'
@@ -50,18 +51,29 @@ export default function Session({ game, levelId, mode, onFinish }) {
 
   const level = LEVELS.find((item) => item.id === levelId)
   const { Board, Review } = game
+  const run = runLength(records.current)
 
   return (
     <section className="play" aria-label={`${game.name} in progress`}>
       <div className="status">
-        <span>{level.label} · {timed ? 'Test' : 'Practice'}</span>
-        <span>Question {round.number}</span>
-        {timed && <span className={`clock${remaining <= 30000 ? ' low' : ''}`}>{formatClock(remaining)}</span>}
+        <span className="badge">{level.label} · {timed ? 'Test' : 'Practice'}</span>
+        <span className="badge">Question {round.number}</span>
+        {timed ? (
+          <span className={`badge clock${remaining <= 30000 ? ' low' : ''}`}>{formatClock(remaining)}</span>
+        ) : (
+          <span className="badge score">{summarize(records.current, levelId).score} pts</span>
+        )}
       </div>
+      {timed && (
+        <div className="timebar" aria-hidden="true">
+          <span className={remaining <= 30000 ? 'low' : ''} style={{ width: `${Math.max(0, (remaining / TEST_DURATION_MS) * 100)}%` }} />
+        </div>
+      )}
       <Board key={round.number} puzzle={round.puzzle} disabled={Boolean(feedback)} timed={timed} onSubmit={submit} />
       {feedback && (
         <div className={`feedback ${feedback.correct ? 'good' : 'bad'}`} role="status">
           <strong>{feedback.correct ? 'Correct' : feedback.answer ? 'Not quite' : 'Skipped'}</strong>
+          {feedback.correct && run > 1 && <span className="combo">{run} in a row!</span>}
           {game.summary && <p>{game.summary(feedback)}</p>}
           {!feedback.correct && <Review {...feedback} />}
           <button type="button" className="button" autoFocus onClick={next}>
