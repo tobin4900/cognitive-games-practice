@@ -75,7 +75,7 @@ export default function Session({ game, levelId, mode, onFinish }) {
       <Board key={round.number} puzzle={round.puzzle} disabled={Boolean(feedback)} timed={timed} onSubmit={submit} />
       {feedback && (
         <div className={`feedback ${feedback.correct ? 'good' : 'bad'}`} role="status">
-          <strong>{feedback.correct ? 'Correct' : feedback.answer ? 'Not quite' : 'Skipped'}</strong>
+          <strong>{feedback.correct ? 'Correct' : feedback.answer !== null ? 'Not quite' : 'Skipped'}</strong>
           {feedback.correct && run > 1 && <span className="combo">{run} in a row!</span>}
           {game.summary && <p>{game.summary(feedback)}</p>}
           <button type="button" className="button" autoFocus onClick={next}>
