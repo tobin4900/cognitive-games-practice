@@ -8,11 +8,13 @@ import { getBest } from '../../games/common/storage.js'
 import AdSlot from '../AdSlot.jsx'
 import { FAQ } from '../seo.js'
 import { canInstall, install, onInstallChange } from '../install.js'
+import useVisitors from '../useVisitors.js'
 
 const bestFor = (slug) => Math.max(...LEVELS.map((level) => getBest(slug, level.id)))
 
 export default function Home() {
   const streak = getStreak()
+  const visitors = useVisitors()
   const installable = useSyncExternalStore(onInstallChange, canInstall, () => false)
   return (
     <>
@@ -27,6 +29,7 @@ export default function Home() {
           )}
           <li>5-minute tests</li>
           <li className={streak ? 'hot' : ''}>{streak ? `${streak}-day streak` : 'Play today to start a streak'}</li>
+          {visitors && <li>{visitors.toLocaleString('en-IN')} visitors</li>}
         </ul>
       </section>
       <h2 className="section-title">Pick a game</h2>
