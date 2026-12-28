@@ -3,8 +3,8 @@ export const GOOGLE_VERIFICATION = ''
 
 export const PAGES = {
   '/': {
-    title: 'Free Game-Based Aptitude Practice Online | MindReps',
-    description: 'Practise six game-based aptitude tests free: digit, grid, switch, motion, geo-sudo and inductive challenges. Useful for Cognizant and Capgemini preparation. No sign-up.',
+    title: 'Cognizant & Capgemini Game-Based Aptitude Practice, Free | MindReps',
+    description: 'Free placement test puzzle games for Cognizant and Capgemini game aptitude preparation: digit, grid, switch, motion, geo-sudo and inductive. No sign-up.',
   },
   '/games/digit-challenge': {
     title: 'Digit Challenge Practice: Free Online Number Game | MindReps',
