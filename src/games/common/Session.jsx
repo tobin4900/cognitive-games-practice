@@ -63,6 +63,9 @@ export default function Session({ game, levelId, mode, onFinish }) {
         ) : (
           <span className="badge score">{summarize(records.current, levelId).score} pts</span>
         )}
+        <button type="button" className="finish" data-action aria-label={timed ? 'End test now' : 'Finish practice'} onClick={finish}>
+          {timed ? 'End' : 'Finish'}
+        </button>
       </div>
       {timed && (
         <div className="timebar" aria-hidden="true">
@@ -75,15 +78,17 @@ export default function Session({ game, levelId, mode, onFinish }) {
           <strong>{feedback.correct ? 'Correct' : feedback.answer ? 'Not quite' : 'Skipped'}</strong>
           {feedback.correct && run > 1 && <span className="combo">{run} in a row!</span>}
           {game.summary && <p>{game.summary(feedback)}</p>}
-          {!feedback.correct && <Review {...feedback} />}
           <button type="button" className="button" autoFocus onClick={next}>
             Next question
           </button>
+          {!feedback.correct && (
+            <details>
+              <summary>Show answer</summary>
+              <Review {...feedback} />
+            </details>
+          )}
         </div>
       )}
-      <button type="button" className="link-button" data-action onClick={finish}>
-        {timed ? 'End test now' : 'Finish practice'}
-      </button>
     </section>
   )
 }

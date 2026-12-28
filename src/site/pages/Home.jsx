@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <h1>Train your brain.<br />Beat your best.</h1>
+        <h1>Train your brain. <br />Beat your best.</h1>
         <p>Six quick games for game-based assessments. Free, no sign-up.</p>
         <ul className="chips">
           <li>Easy to Hard</li>
