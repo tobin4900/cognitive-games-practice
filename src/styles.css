@@ -463,3 +463,47 @@ button:disabled { cursor: default; }
   .play:has(.hint-text) .sudo, .play:has(.hint-text) .dots { max-width: min(calc(var(--cols) * 64px), calc(100dvh - 120px)); }
   .play:has(.hint-text) .motion { max-width: min(calc(var(--cols) * 68px), calc((100dvh - 112px) * var(--cols) / var(--rows))); }
 }
+
+@media (min-width: 700px) and (min-height: 600px) {
+  .shell:has(.play) main { display: flex; flex-direction: column; justify-content: center; max-width: 880px; }
+  .play { width: 100%; }
+  .play .status { margin-bottom: 28px; }
+  .play .status .badge { font-size: 1rem; padding: 6px 16px; }
+  .play .board { column-gap: 32px; }
+  .play .prompt { font-size: 1.25rem; }
+  .play .actions .button { min-height: 56px; font-size: 1.2rem; }
+
+  .play .blank { width: clamp(52px, 4.6vw, 58px); height: 78px; font-size: 2.3rem; }
+  .play .operator { width: 26px; font-size: 1.9rem; }
+  .play .target { font-size: 2.8rem; }
+  .play .keypad { max-width: 380px; margin: 0 auto; gap: 14px; }
+  .play .keypad button { height: clamp(52px, 9dvh, 84px); font-size: 1.9rem; }
+
+  .play .sudo { max-width: min(calc(var(--cols) * 88px), calc(100dvh - 200px)); gap: 8px; }
+  .play .sudo .shape { width: 66%; height: 66%; }
+  .play .dots { max-width: min(calc(var(--cols) * 80px), calc(100dvh - 200px)); gap: 8px; }
+  .play .motion { max-width: min(calc(var(--cols) * 92px), calc((100dvh - 190px) * var(--cols) / var(--rows))); }
+  .play .figure { max-width: min(calc(var(--cols) * 54px), calc((100dvh - 200px) * 1.5)); }
+  .play .arrows { grid-template-columns: repeat(3, 72px); }
+  .play .arrows button { height: 56px; font-size: 1.6rem; }
+
+  .play .option { min-height: 68px; min-width: 76px; }
+  .play .option .shape { width: 40px; height: 40px; }
+  .play .option.code { font-size: 1.5rem; }
+  .play .symbol-row { gap: 16px; padding: 12px 20px; }
+  .play .symbol-row .shape { width: 48px; height: 48px; }
+  .play .switch-code { font-size: 1.6rem; padding: 4px 28px; }
+
+  .play .group h3 { font-size: 1.1rem; }
+  .play .group .figure-card { width: clamp(58px, 9dvh, 78px); height: clamp(58px, 9dvh, 78px); }
+  .play .candidate .figure-card { width: clamp(80px, 13dvh, 116px); height: clamp(80px, 13dvh, 116px); }
+}
+
+@media (min-width: 700px) and (min-height: 600px) {
+  .play .board { grid-template-rows: 1fr repeat(7, auto) 1fr; }
+  .play .board::before, .play .board::after { content: ''; grid-column: 2; }
+  .play .board::after { grid-row: 9; }
+  .play .board > :is(.equation, .machine, .matrix, .motion, .groups) { grid-row: 1 / span 9; }
+  .play .option { min-width: 68px; }
+  .play .options { gap: 8px; }
+}
