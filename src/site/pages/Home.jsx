@@ -20,7 +20,7 @@ export default function Home() {
     <>
       <section className="hero">
         <h1>Train your brain. <br />Beat your best.</h1>
-        <p>Free game-based aptitude practice with six quick games. No sign-up.</p>
+        <p>Free game-based aptitude practice with six quick games. No login, no sign-up, no payment.</p>
         <ul className="chips">
           {installable ? (
             <li className="install"><button type="button" onClick={install}>Install app</button></li>

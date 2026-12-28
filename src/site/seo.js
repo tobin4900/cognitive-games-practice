@@ -3,32 +3,32 @@ export const GOOGLE_VERIFICATION = ''
 
 export const PAGES = {
   '/': {
-    title: 'Cognizant & Capgemini Game-Based Aptitude Practice, Free | MindReps',
-    description: 'Free placement test puzzle games for Cognizant and Capgemini game aptitude preparation: digit, grid, switch, motion, deductive and inductive. No sign-up.',
+    title: 'Free Cognizant & Capgemini Game Aptitude Practice, No Login | MindReps',
+    description: 'Free Cognizant and Capgemini game aptitude practice. No login, no sign-up, no payment. Digit, grid, switch, motion, deductive and inductive games.',
   },
   '/games/digit-challenge': {
-    title: 'Digit Challenge Practice: Free Online Number Game | MindReps',
-    description: 'Fill in the missing digits 1 to 9 to complete each equation. Free Digit Challenge practice with timed test mode, three levels and answer review.',
+    title: 'Digit Challenge Practice: Free, No Login | MindReps',
+    description: 'Fill in the missing digits 1 to 9 to complete each equation. Free Digit Challenge practice with timed test mode, three levels and answer review. No sign-up or payment.',
   },
   '/games/grid-challenge': {
-    title: 'Grid Challenge Practice: Free Memory and Symmetry Game | MindReps',
-    description: 'Remember dot positions while judging symmetry. Free Grid Challenge practice for game-based aptitude tests, with practice and 5-minute test modes.',
+    title: 'Grid Challenge Practice: Free, No Login | MindReps',
+    description: 'Remember dot positions while judging symmetry. Free Grid Challenge practice for game-based aptitude tests, with practice and 5-minute test modes. No sign-up or payment.',
   },
   '/games/switch-challenge': {
-    title: 'Switch Challenge Practice: Free Code Logic Game | MindReps',
-    description: 'Find the code that reorders the symbols. Free Switch Challenge practice with single and chained switches, instant review and best scores.',
+    title: 'Switch Challenge Practice: Free, No Login | MindReps',
+    description: 'Find the code that reorders the symbols. Free Switch Challenge practice with single and chained switches, instant review and best scores. No sign-up or payment.',
   },
   '/games/motion-challenge': {
-    title: 'Motion Challenge Practice: Free Ball and Blocks Puzzle | MindReps',
-    description: 'Move blocks and guide the ball into the hole in as few moves as possible. Free Motion Challenge practice with shortest solutions.',
+    title: 'Motion Challenge Practice: Free, No Login | MindReps',
+    description: 'Move blocks and guide the ball into the hole in as few moves as possible. Free Motion Challenge practice with shortest solutions. No sign-up or payment.',
   },
   '/games/geo-sudo': {
-    title: 'Deductive Challenge: Free Deductive Reasoning Game | MindReps',
-    description: 'Pick the shape that belongs in the marked cell of a 4x4 or 5x5 grid. Free Deductive Challenge practice for reasoning tests.',
+    title: 'Deductive Challenge Practice: Free, No Login | MindReps',
+    description: 'Pick the shape that belongs in the marked cell of a 4x4 or 5x5 grid. Free Deductive Challenge practice for reasoning tests. No sign-up or payment.',
   },
   '/games/inductive-challenge': {
-    title: 'Inductive Reasoning Challenge: Free Pattern Game | MindReps',
-    description: 'Find the hidden rule in two shape grids, then pick the two that follow it. Free inductive reasoning practice with three levels.',
+    title: 'Inductive Challenge Practice: Free, No Login | MindReps',
+    description: 'Find the hidden rule in two shape grids, then pick the two that follow it. Free inductive reasoning practice with three levels. No sign-up or payment.',
   },
   '/about': { title: 'About | MindReps', description: 'What MindReps is: free cognitive game practice that runs in your browser, independent of any company.' },
   '/privacy': { title: 'Privacy | MindReps', description: 'What MindReps stores in your browser and how advertising is handled.' },
@@ -71,6 +71,7 @@ export const TIPS = {
 export const FAQ = [
   ['What is a game-based aptitude test?', 'It is an assessment made of short puzzle games that measure memory, logic, planning and number skills, usually against a timer.'],
   ['Which companies use these games?', 'Game-based rounds have been reported in hiring at companies including Cognizant and Capgemini. Formats change, so check your invitation for the games you will get. This site is not affiliated with any company.'],
-  ['Is this practice free?', 'Yes. There is no sign-up or payment, and the games run in your browser on a phone or computer.'],
+  ['Is this practice free?', 'Yes, it is completely free. There is no sign-up, no login and no payment, and the games run in your browser on a phone or computer.'],
+  ['Do I need to sign up or log in?', 'No. You can start any game straight away without an account, email address or password.'],
   ['Are these the real test questions?', 'No. Every puzzle is generated by this site. The real test may differ in timing, scoring and appearance.'],
 ]

@@ -77,4 +77,4 @@ function HowTo() {
   )
 }
 
-export default { slug: 'switch-challenge', name: 'Switch Challenge', generate, check, Board, HowTo, Review }
+export default { slug: 'switch-challenge', name: 'Switch Challenge', generate, check, variety: (puzzle) => [puzzle.solution], Board, HowTo, Review }

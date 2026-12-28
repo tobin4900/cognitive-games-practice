@@ -106,4 +106,4 @@ function HowTo() {
   )
 }
 
-export default { slug: 'inductive-challenge', name: 'Inductive Challenge', generate, check, Board, HowTo, Review }
+export default { slug: 'inductive-challenge', name: 'Inductive Challenge', generate, check, variety: (puzzle) => [puzzle.solution.join(), puzzle.ruleId], Board, HowTo, Review }

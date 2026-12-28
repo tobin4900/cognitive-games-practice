@@ -2,10 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { hintFor } from '../hints.js'
 import { runLength } from './progress.js'
 import { LEVELS, TEST_DURATION_MS, formatClock, summarize } from './session.js'
+import { createPicker } from './variety.js'
 
 export default function Session({ game, levelId, mode, onFinish }) {
   const timed = mode === 'test'
-  const [round, setRound] = useState(() => ({ number: 1, puzzle: game.generate(levelId) }))
+  const [pick] = useState(() => createPicker(() => game.generate(levelId), game.variety))
+  const [round, setRound] = useState(() => ({ number: 1, puzzle: pick() }))
   const [feedback, setFeedback] = useState(null)
   const [hint, setHint] = useState(null)
   const [remaining, setRemaining] = useState(TEST_DURATION_MS)
@@ -31,7 +33,8 @@ export default function Session({ game, levelId, mode, onFinish }) {
   }, [timed, finish])
 
   const next = () => {
-    setRound((current) => ({ number: current.number + 1, puzzle: game.generate(levelId) }))
+    const puzzle = pick()
+    setRound((current) => ({ number: current.number + 1, puzzle }))
     setFeedback(null)
     setHint(null)
     startedAt.current = performance.now()

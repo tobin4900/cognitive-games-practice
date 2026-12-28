@@ -76,4 +76,4 @@ function HowTo() {
   )
 }
 
-export default { slug: 'geo-sudo', name: 'Deductive Challenge', generate, check, Board, HowTo, Review }
+export default { slug: 'geo-sudo', name: 'Deductive Challenge', generate, check, variety: (puzzle) => [puzzle.solution], Board, HowTo, Review }

@@ -33,8 +33,13 @@ function makeFigure(rng, columns, rows) {
 export function generate(level, rng = Math.random) {
   const { size, rounds, columns, rows, showMs } = SETTINGS[level]
   const dots = shuffle(rng, [...Array(size * size).keys()]).slice(0, rounds)
-  const figures = Array.from({ length: rounds }, () => makeFigure(rng, columns, rows))
-  return { size, dots, figures, showMs, solution: { dots, symmetry: figures.map(isSymmetric) } }
+  let figures
+  let symmetry
+  do {
+    figures = Array.from({ length: rounds }, () => makeFigure(rng, columns, rows))
+    symmetry = figures.map(isSymmetric)
+  } while (symmetry.every((value) => value === symmetry[0]))
+  return { size, dots, figures, showMs, solution: { dots, symmetry } }
 }
 
 export function score(puzzle, answer) {
